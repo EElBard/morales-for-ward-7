@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer, Yard Signs &amp; Voter Info — Elena Morales for Ward 7 (Sample)</title>
+  <meta name="description" content="Sample accessible volunteer, yard-sign, and endorsement signup form plus official Nevada voter resources (.gov) for the Morales for Ward 7 portfolio demo.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://morales-for-ward-7.vercel.app/volunteer">
+
+  <meta property="og:title" content="Volunteer &amp; Voter Info — Elena Morales for Ward 7 (Sample)">
+  <meta property="og:description" content="Try the accessible volunteer and yard-sign signup form demo — powered by serverless validation and Resend email delivery on live campaign sites.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://morales-for-ward-7.vercel.app/volunteer">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="demo-ribbon" role="note" aria-label="Portfolio demo notice">
+    <div class="container demo-ribbon-inner">
+      <span class="demo-ribbon-label">
+        <span class="demo-ribbon-dot" aria-hidden="true"></span>
+        <span>Sample Campaign Website (Fictional Candidate) · Built by Ethan&rsquo;s Web Studio</span>
+      </span>
+      <a class="demo-ribbon-link" href="https://ethan.bard.quest/studio?package=campaign#inquire">Get a campaign site ($650 flat) →</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="/" aria-label="Morales for Ward 7 Home">
+        <img class="brand-crest" src="/favicon.svg" alt="" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">Elena Morales</span>
+          <span class="brand-sub">For Ward 7 · Non-Partisan</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/issues">Issues</a>
+          <a href="/endorsements">Endorsements</a>
+          <a href="/volunteer" aria-current="page">Volunteer</a>
+        </nav>
+
+        <button class="btn btn--donate nav-donate-btn" type="button" data-open-donate>
+          Donate ↗
+        </button>
+
+        <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero" aria-labelledby="volunteer-heading">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">Get Involved &amp; Voter Resources</span>
+        <h1 class="page-title" id="volunteer-heading">Pitch in, grab a <em>yard sign</em>, or check your voter info.</h1>
+        <p class="section-lead">
+          Demo mode note: submitting this form validates your input through <code>/api/volunteer</code> without storing personal information or sending real emails.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Volunteer signup and official voter information">
+      <div class="container volunteer-layout">
+        <div class="form-card" id="signup-form">
+          <div>
+            <span class="eyebrow eyebrow--cobalt">Supporter Signup Demo</span>
+            <h2 class="section-title">Volunteer &amp; Yard-Sign Form</h2>
+          </div>
+
+          <p class="field-hint">Fields marked <span class="req-mark" aria-hidden="true">*</span> are required.</p>
+
+          <div id="vol-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <form id="volunteer-form" class="campaign-form" action="/api/volunteer" method="POST" aria-labelledby="signup-heading-label">
+            <span id="signup-heading-label" class="sr-only">Volunteer and Yard Sign Signup Form</span>
+
+            <div class="field">
+              <label for="vol-name">Full name <span class="req-mark" aria-hidden="true">*</span></label>
+              <span id="vol-name-hint" class="field-hint">2–120 characters</span>
+              <input
+                class="campaign-input"
+                type="text"
+                id="vol-name"
+                name="name"
+                required
+                minlength="2"
+                maxlength="120"
+                autocomplete="name"
+                enterkeyhint="next"
+                aria-describedby="vol-name-hint"
+                data-error="vol-name-error"
+              >
+              <p id="vol-name-error" class="error-msg">
+                <span class="error-prefix">Error:</span> Please enter your full name (at least 2 characters).
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="vol-email">Email address <span class="req-mark" aria-hidden="true">*</span></label>
+              <span id="vol-email-hint" class="field-hint">Format: you@example.com</span>
+              <input
+                class="campaign-input"
+                type="email"
+                id="vol-email"
+                name="email"
+                required
+                maxlength="200"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                aria-describedby="vol-email-hint"
+                data-error="vol-email-error"
+              >
+              <p id="vol-email-error" class="error-msg">
+                <span class="error-prefix">Error:</span> Enter a valid email address in the format you@example.com.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="vol-phone">Phone number</label>
+              <span id="vol-phone-hint" class="field-hint">Optional — useful for shift or yard-sign delivery texts</span>
+              <input
+                class="campaign-input"
+                type="tel"
+                id="vol-phone"
+                name="phone"
+                maxlength="40"
+                autocomplete="tel"
+                enterkeyhint="next"
+                aria-describedby="vol-phone-hint"
+                data-error="vol-phone-error"
+              >
+              <p id="vol-phone-error" class="error-msg">
+                <span class="error-prefix">Error:</span> Phone number must be 40 characters or fewer.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="vol-address">Street address or ZIP code</label>
+              <span id="vol-address-hint" class="field-hint">Optional — only needed for yard-sign drop-offs or neighborhood walks</span>
+              <input
+                class="campaign-input"
+                type="text"
+                id="vol-address"
+                name="address"
+                maxlength="240"
+                autocomplete="street-address"
+                enterkeyhint="next"
+                aria-describedby="vol-address-hint"
+                data-error="vol-address-error"
+              >
+              <p id="vol-address-error" class="error-msg">
+                <span class="error-prefix">Error:</span> Address must be 240 characters or fewer.
+              </p>
+            </div>
+
+            <fieldset class="campaign-fieldset">
+              <legend>How would you like to help?</legend>
+              <div class="check-grid">
+                <label class="check-tile" for="help-yard">
+                  <input type="checkbox" id="help-yard" name="involvement" value="yard-sign">
+                  <span>Request a Yard Sign</span>
+                </label>
+                <label class="check-tile" for="help-canvass">
+                  <input type="checkbox" id="help-canvass" name="involvement" value="canvassing">
+                  <span>Door Knocking / Walks</span>
+                </label>
+                <label class="check-tile" for="help-phone">
+                  <input type="checkbox" id="help-phone" name="involvement" value="phone-banking">
+                  <span>Phone / Text Outreach</span>
+                </label>
+                <label class="check-tile" for="help-host">
+                  <input type="checkbox" id="help-host" name="involvement" value="host-event">
+                  <span>Host a Listening Session</span>
+                </label>
+                <label class="check-tile" for="help-endorse">
+                  <input type="checkbox" id="help-endorse" name="involvement" value="endorse">
+                  <span>Endorse the Campaign</span>
+                </label>
+                <label class="check-tile" for="help-updates">
+                  <input type="checkbox" id="help-updates" name="involvement" value="updates" checked>
+                  <span>General Updates</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label for="vol-message">Questions or neighborhood notes</label>
+              <span id="vol-message-hint" class="field-hint">Optional — share an issue on your block or availability</span>
+              <textarea
+                class="campaign-input campaign-textarea"
+                id="vol-message"
+                name="message"
+                maxlength="2000"
+                rows="4"
+                enterkeyhint="done"
+                aria-describedby="vol-message-hint"
+                data-error="vol-message-error"
+              ></textarea>
+              <p id="vol-message-error" class="error-msg">
+                <span class="error-prefix">Error:</span> Message must be 2,000 characters or fewer.
+              </p>
+            </div>
+
+            <!-- Honeypot field hidden offscreen from humans & AT -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="vol-website">Leave this field blank</label>
+              <input id="vol-website" name="website_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form-actions">
+              <button id="vol-submit" class="btn btn--primary" type="submit">Send Volunteer Signup</button>
+              <p class="form-fallback-note">
+                Fallback demo email: <a href="mailto:sample@moralesward7.example">sample@moralesward7.example</a>
+              </p>
+            </div>
+          </form>
+        </div>
+
+        <aside class="voter-sidebar" aria-label="Official voter resources and campaign contact">
+          <section class="info-panel">
+            <span class="eyebrow">Verified Official Links</span>
+            <h2>Nevada Voter &amp; Election Resources</h2>
+            <p>
+              Real campaign sites always link directly to official <code>.gov</code> election offices so voters check accurate registration deadlines, sample ballots, and polling places.
+            </p>
+            <ul class="resource-list">
+              <li>
+                <a href="https://www.nvsos.gov/sos/elections" target="_blank" rel="noopener noreferrer">
+                  Nevada Secretary of State — Elections ↗
+                  <span>Statewide voter registration, ID info &amp; election calendar</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.clarkcountynv.gov/government/departments/elections/" target="_blank" rel="noopener noreferrer">
+                  Clark County Election Department ↗
+                  <span>Local polling locations, early voting &amp; sample ballots</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="info-panel">
+            <span class="eyebrow eyebrow--cobalt">Like This Layout?</span>
+            <h2>Get a site like this for your race</h2>
+            <p>
+              Built directly with Ethan Bard in Las Vegas (and remotely anywhere) for <strong>$650 flat</strong> — including your real bio, issues, endorsements, external donation links, volunteer form, and campaign disclaimer footer.
+            </p>
+            <a class="btn btn--secondary" href="https://ethan.bard.quest/studio?package=campaign#inquire">Request a Campaign Site →</a>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-colophon">
+          <a class="brand-mark" href="/">
+            <img class="brand-crest" src="/favicon.svg" alt="" width="36" height="36">
+            <span class="brand-text">
+              <span class="brand-name">Elena Morales</span>
+              <span class="brand-sub">For Ward 7 · Sample Site</span>
+            </span>
+          </a>
+          <p>
+            Sample non-partisan local campaign website built to demonstrate the <strong>$650 flat Political Campaign Site</strong> package from Ethan&rsquo;s Web Studio.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2>Campaign Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Elena</a></li>
+            <li><a href="/issues">Platform Issues</a></li>
+            <li><a href="/endorsements">Endorsements &amp; Events</a></li>
+            <li><a href="/volunteer">Volunteer &amp; Voter Info</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2>Ethan&rsquo;s Web Studio</h2>
+          <ul class="footer-links">
+            <li><a href="https://ethan.bard.quest/studio?package=campaign#inquire">Start a Campaign Site ($650) →</a></li>
+            <li><a href="https://ethan.bard.quest/studio">All Studio Packages</a></li>
+            <li><a href="https://www.nvsos.gov/sos/elections" target="_blank" rel="noopener noreferrer">NV Secretary of State (.gov) ↗</a></li>
+            <li><a href="https://www.clarkcountynv.gov/government/departments/elections/" target="_blank" rel="noopener noreferrer">Clark County Elections (.gov) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box" role="note">
+        PAID FOR BY FRIENDS OF ELENA MORALES FOR WARD 7 &middot; SAMPLE PORTFOLIO CAMPAIGN (FICTIONAL CANDIDATE &mdash; NO REAL FUNDRAISING OR CANDIDACY) &middot; BUILT BY ETHAN&rsquo;S WEB STUDIO
+      </div>
+
+      <div class="footer-bottom">
+        <span>Sample Portfolio Demo &middot; Fictional Candidate &amp; Ward 7</span>
+        <span>Built with fast static HTML, CSS &amp; serverless form handling</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="donate-dialog" class="civic-dialog" closedby="any" aria-labelledby="donate-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">External Processor Preview</span>
+          <h1 class="dialog-title" id="donate-dialog-title">How Campaign Donations Work</h1>
+        </div>
+        <button class="dialog-close" type="button" command="close" commandfor="donate-dialog" aria-label="Close donation preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-lead">
+        <strong>No real fundraising happens on this demo.</strong> Elena Morales is a fictional candidate created for Ethan&rsquo;s Web Studio portfolio.
+      </p>
+      <div class="donate-amounts" aria-label="Example donation amount chips">
+        <span class="amount-chip">$15</span>
+        <span class="amount-chip amount-chip--featured">$35</span>
+        <span class="amount-chip">$75</span>
+        <span class="amount-chip">$150</span>
+      </div>
+      <p class="processor-note">
+        On a live campaign website, Donate buttons link directly out to your committee&rsquo;s compliant external donation processor — such as <strong>ActBlue, WinRed, Anedot, or Donorbox</strong> — so card data, contribution limits, and donor reporting stay cleanly inside your regulated platform.
+      </p>
+      <form method="dialog" class="dialog-footer">
+        <a class="btn btn--secondary" href="https://ethan.bard.quest/studio?package=campaign#inquire">Get a Campaign Site ($650) →</a>
+        <button class="btn btn--primary" type="submit" value="close" autofocus>Close Preview</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>

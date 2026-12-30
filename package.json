@@ -1,0 +1,11 @@
+{
+  "name": "morales-for-ward-7",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "resend": "^6.51.2"
+  }
+}

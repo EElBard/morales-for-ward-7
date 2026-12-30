@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Morales for Ward 7 campaign mark">
+  <rect width="64" height="64" rx="14" fill="#132238"/>
+  <!-- Warm desert horizon sunburst -->
+  <path d="M12 42h40" stroke="#FAF8F4" stroke-opacity="0.24" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M19 42a13 13 0 0 1 26 0z" fill="#C2412D"/>
+  <!-- Mesa silhouette -->
+  <path d="M8 46l10-9h10l5 4 7-6h9l7 11v6a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z" fill="#1B304D"/>
+  <!-- Ochre civic star -->
+  <polygon points="32,10 34.4,15.4 40.2,16 35.8,19.8 37.1,25.5 32,22.5 26.9,25.5 28.2,19.8 23.8,16 29.6,15.4" fill="#E39D3B"/>
+  <!-- M7 Monogram -->
+  <text x="32" y="53" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="16" letter-spacing="0.5" fill="#FAF8F4">M7</text>
+</svg>
