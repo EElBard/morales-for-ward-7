@@ -1,6 +1,6 @@
 # Elena Morales for Ward 7 — Sample Political Campaign Website
 
-A **fictional, non-partisan** sample local political campaign website built as a portfolio showcase for [Ethan's Web Studio](https://ethan.bard.quest/studio).
+A **fictional, non-partisan** sample local political campaign website built as a portfolio showcase for [Bard Quest Studio](https://ethan.bard.quest/studio).
 
 > **Demo Disclaimer:** Elena Morales and **Las Vegas City Council Ward 7** are entirely fictional (real Las Vegas has Wards 1–6). No real candidacy, endorsements, or fundraising occur on this site.
 
@@ -17,7 +17,7 @@ A **fictional, non-partisan** sample local political campaign website built as a
 
 ## Environment Variables (Optional for Live Campaigns)
 
-When deployed for a real candidate via Ethan's Web Studio:
+When deployed for a real candidate via Bard Quest Studio:
 
 - `RESEND_API_KEY` — Resend API key for forwarding volunteer/yard-sign signups.
 - `CAMPAIGN_TO_EMAIL` — Destination campaign inbox.
