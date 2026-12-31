@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://morales-for-ward-7.vercel.app/sitemap.xml
+Disallow: /

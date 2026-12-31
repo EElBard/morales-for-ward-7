@@ -153,6 +153,12 @@ function validateSubmission(raw) {
       : [];
   const involvement = [...new Set(rawInv.map((v) => String(v).trim().toLowerCase()).filter((v) => VALID_INVOLVEMENT.has(v)))];
 
+  const rawSms = raw.sms_opt_in ?? raw.smsOptIn;
+  const smsOptIn =
+    rawSms === true ||
+    rawSms === 1 ||
+    (typeof rawSms === 'string' && ['true', 'on', '1'].includes(rawSms.trim().toLowerCase()));
+
   const message = String(raw.message ?? '').trim();
   if (message.length > 2000) {
     fields.message = 'Message must be 2,000 characters or fewer.';
@@ -164,7 +170,7 @@ function validateSubmission(raw) {
 
   return {
     ok: true,
-    value: { name, email, phone, address, involvement, message },
+    value: { name, email, phone, smsOptIn, address, involvement, message },
   };
 }
 
@@ -217,12 +223,14 @@ export async function POST(request) {
   const involvementList = entry.involvement.length
     ? entry.involvement.map((k) => INVOLVEMENT_LABELS[k] || k)
     : ['Not specified'];
+  const smsStatus = entry.smsOptIn ? 'Yes (explicit consent checked)' : 'No';
 
   const text = [
     'New Campaign Volunteer / Supporter Signup',
     `Name: ${entry.name}`,
     `Email: ${entry.email}`,
     `Phone: ${entry.phone || 'Not provided'}`,
+    `SMS Opt-In: ${smsStatus}`,
     `Address / ZIP: ${entry.address || 'Not provided'}`,
     `Ways to help: ${involvementList.join(', ')}`,
     '',
@@ -237,6 +245,7 @@ export async function POST(request) {
       <p style="margin:0 0 12px;font-size:14px;line-height:1.65;color:#364152;">
         <strong>Email:</strong> ${escapeHtml(entry.email)}<br>
         <strong>Phone:</strong> ${escapeHtml(entry.phone || 'Not provided')}<br>
+        <strong>SMS Opt-In:</strong> ${escapeHtml(smsStatus)}<br>
         <strong>Address / ZIP:</strong> ${escapeHtml(entry.address || 'Not provided')}<br>
         <strong>How they'd like to help:</strong> ${escapeHtml(involvementList.join(', '))}
       </p>

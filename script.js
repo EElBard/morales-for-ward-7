@@ -376,6 +376,7 @@ function initVolunteerForm() {
       name: String(fd.get('name') || '').trim(),
       email: String(fd.get('email') || '').trim(),
       phone: String(fd.get('phone') || '').trim(),
+      sms_opt_in: Boolean(fd.get('sms_opt_in')),
       address: String(fd.get('address') || '').trim(),
       involvement: fd.getAll('involvement').map((v) => String(v)),
       message: String(fd.get('message') || '').trim(),

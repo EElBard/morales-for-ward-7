@@ -1895,6 +1895,63 @@ dialog.civic-dialog[open] {
   color: var(--ink-muted);
 }
 
+/* ── Legal Policy & SMS Consent Checkbox ───────────────────────────────── */
+
+.legal-shell {
+  max-inline-size: 50rem;
+}
+
+.legal-card {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 3.2vw, 2.5rem);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 1.5rem;
+}
+
+.legal-prose {
+  display: grid;
+  gap: 0.9rem;
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.legal-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  color: var(--navy);
+  margin-block-start: 0.65rem;
+}
+
+.legal-prose strong {
+  color: var(--navy);
+}
+
+.sms-consent-tile {
+  align-items: flex-start;
+  padding: 0.85rem 0.95rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  background: var(--surface-tint);
+}
+
+.sms-consent-tile input[type="checkbox"] {
+  margin-block-start: 0.15rem;
+}
+
+.sms-consent-tile strong {
+  color: var(--navy);
+}
+
+.sms-consent-tile a {
+  font-weight: 700;
+}
+
 /* ── Forced Colors Mode ────────────────────────────────────────────────── */
 
 @media (forced-colors: active) {
@@ -1905,6 +1962,7 @@ dialog.civic-dialog[open] {
   .issue-detail,
   .form-card,
   .info-panel,
+  .legal-card,
   .disclaimer-box,
   .campaign-input,
   .check-tile,

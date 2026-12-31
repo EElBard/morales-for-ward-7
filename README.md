@@ -6,11 +6,13 @@ A **fictional, non-partisan** sample local political campaign website built as a
 
 ## Pages & Features
 
-- `/` (`index.html`) — Campaign home: hero with editorial 4:5 portrait frame, sample election timeline + official Nevada `.gov` voter links, 4 core priorities, sample endorsements, upcoming community events, and `Person` JSON-LD.
+- **Search-Engine Blocked (`noindex, nofollow, noarchive`)** — Because this portfolio site depicts a fictional candidate, all pages set `<meta name="robots" content="noindex, nofollow, noarchive">`, `vercel.json` emits `X-Robots-Tag: noindex, nofollow, noarchive`, `robots.txt` disallows all crawlers, and no `sitemap.xml` or `Person` JSON-LD is served.
+- `/` (`index.html`) — Campaign home: hero with editorial 4:5 portrait frame, sample election timeline + official Nevada `.gov` voter links, 4 core priorities, sample endorsements, and upcoming community events.
 - `/about` (`about.html`) — Fictional candidate biography, Ward 7 community story, civic experience timeline, and "Why I'm Running" callout.
 - `/issues` (`issues.html`) — Full platform breakdown with jump pills and accessible `<details>` Campaign Q&A accordion.
 - `/endorsements` (`endorsements.html`) — Grouped fictional sample endorsements, upcoming Ward 7 listening sessions, and endorsement CTA.
-- `/volunteer` (`volunteer.html` + `/api/volunteer.js`) — Accessible volunteer, yard-sign, and supporter signup form with `:user-invalid` validation, WeakMap fallback, honeypot filtering, non-JS POST fallback, and official `.gov` voter resources.
+- `/volunteer` (`volunteer.html` + `/api/volunteer.js`) — Accessible volunteer, yard-sign, and supporter signup form with `:user-invalid` validation, WeakMap fallback, optional unchecked TCPA/10DLC SMS opt-in checkbox, honeypot filtering, non-JS POST fallback, and official `.gov` voter resources.
+- `/privacy` (`privacy.html`) — Sample Campaign Privacy Policy demonstrating Nevada `NRS 603A` disclosures and the A2P 10DLC SMS non-sharing clause.
 - **Donate Modal (`#donate-dialog`)** — Native `<dialog>` preview explaining how live campaign sites connect Donate CTAs strictly to compliant external processors (**ActBlue, WinRed, Anedot, Donorbox**).
 
 ## Environment Variables (Optional for Live Campaigns)
